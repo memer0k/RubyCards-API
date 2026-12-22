@@ -1,0 +1,6 @@
+class Topic < ApplicationRecord
+  has_many :cards, dependent: :destroy
+
+  validates :name, presence: true, uniqueness: true
+  validates :description, presence: true
+end

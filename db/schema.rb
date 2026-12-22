@@ -10,7 +10,40 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_01_114030) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_150000) do
+  create_table "cards", force: :cascade do |t|
+    t.integer "topic_id", null: false
+    t.text "question", null: false
+    t.string "option_one", null: false
+    t.string "option_two", null: false
+    t.string "option_three", null: false
+    t.integer "correct_option", null: false
+    t.text "explanation", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["topic_id", "question"], name: "index_cards_on_topic_id_and_question", unique: true
+    t.index ["topic_id"], name: "index_cards_on_topic_id"
+  end
+
+  create_table "study_results", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "card_id", null: false
+    t.integer "selected_option", null: false
+    t.boolean "correct", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["card_id"], name: "index_study_results_on_card_id"
+    t.index ["user_id"], name: "index_study_results_on_user_id"
+  end
+
+  create_table "topics", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_topics_on_name", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name"
     t.string "email"
@@ -19,4 +52,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_01_114030) do
     t.datetime "updated_at", null: false
     t.string "auth_token"
   end
+
+  add_foreign_key "cards", "topics"
+  add_foreign_key "study_results", "cards"
+  add_foreign_key "study_results", "users"
 end
