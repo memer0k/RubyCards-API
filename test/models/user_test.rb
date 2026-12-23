@@ -77,13 +77,11 @@ class UserTest < ActiveSupport::TestCase
   private
 
   def create_card(topic, question)
-    topic.cards.create!(
-      question: question,
-      option_one: "Correct",
-      option_two: "Wrong",
-      option_three: "Another wrong",
-      correct_option: 0,
-      explanation: "The first answer is correct."
-    )
-  end
+  topic.cards.create!(
+    question: question,
+    options: ["Correct", "Wrong", "Another wrong"],
+    correct_option: 0,
+    explanation: "The first answer is correct."
+  )
+end
 end

@@ -15,11 +15,9 @@ class StudyResultTest < ActiveSupport::TestCase
 
     @card = @topic.cards.create!(
       question: "Comment symbol?",
-      option_one: "//",
-      option_two: "#",
-      option_three: "--",
+      options: ["//", "#", "--"],
       correct_option: 1,
-      explanation: "# starts a comment."
+      explanation: "# starts a comment"
     )
   end
 
@@ -54,5 +52,20 @@ class StudyResultTest < ActiveSupport::TestCase
 
     refute result.valid?
     assert result.errors[:selected_option].any?
+  end
+
+  test "accepts a fourth answer option" do
+    @card.update!(
+      options: ["//", "--", "*", "#"],
+      correct_option: 3
+    )
+
+    result = StudyResult.create!(
+      user: @user,
+      card: @card,
+      selected_option: 3
+    )
+
+    assert result.correct
   end
 end

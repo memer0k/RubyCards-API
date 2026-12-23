@@ -10,17 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_150000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_124037) do
   create_table "cards", force: :cascade do |t|
     t.integer "topic_id", null: false
     t.text "question", null: false
-    t.string "option_one", null: false
-    t.string "option_two", null: false
-    t.string "option_three", null: false
     t.integer "correct_option", null: false
     t.text "explanation", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "options", null: false
     t.index ["topic_id", "question"], name: "index_cards_on_topic_id_and_question", unique: true
     t.index ["topic_id"], name: "index_cards_on_topic_id"
   end
