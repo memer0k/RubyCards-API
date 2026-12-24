@@ -2,25 +2,22 @@ class StudyResult < ApplicationRecord
   belongs_to :user
   belongs_to :card
 
-  validates :selected_option,
-            numericality: { only_integer: true }
-
   validates :correct,
             inclusion: { in: [true, false] }
 
-  validate :validate_selected_option
+  validate :validate_selected_options
 
   before_validation :evaluate_answer
 
   private
 
-  def validate_selected_option
-    unless card&.valid_option_index?(selected_option)
-      errors.add(:selected_option, "is out of range")
+  def validate_selected_options
+    unless card&.valid_selection?(selected_options)
+      errors.add(:selected_options, "contains invalid indexes")
     end
   end
 
   def evaluate_answer
-    self.correct = card&.correct_answer?(selected_option)
+    self.correct = card&.correct_answer?(selected_options)
   end
 end
