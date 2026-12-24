@@ -8,5 +8,6 @@ Rails.application.routes.draw do
 
   resources :cards, only: [:index] do
     get :answer, on: :member
+    post :submit_answer, on: :member
   end
 end
