@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
-  post '/register', to: 'auth#register'
-  post '/login', to: 'auth#login'
+  post "/register", to: "auth#register"
+  post "/login", to: "auth#login"
+
+  resources :topics, only: [:index] do
+    resources :cards, only: [:index]
+  end
+
+  resources :cards, only: [:index] do
+    get :answer, on: :member
+  end
 end
