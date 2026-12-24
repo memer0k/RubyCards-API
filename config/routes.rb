@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+
   post "/register", to: "auth#register"
   post "/login", to: "auth#login"
 
@@ -10,4 +11,7 @@ Rails.application.routes.draw do
     get :answer, on: :member
     post :submit_answer, on: :member
   end
+
+  get "/progress", to: "progress#index"
+
 end
