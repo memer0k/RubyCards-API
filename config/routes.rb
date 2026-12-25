@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-
   post "/register", to: "auth#register"
   post "/login", to: "auth#login"
 
@@ -14,4 +13,5 @@ Rails.application.routes.draw do
 
   get "/progress", to: "progress#index"
 
+  mount ActionCable.server => "/cable"
 end
