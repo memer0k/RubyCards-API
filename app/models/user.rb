@@ -4,6 +4,12 @@ class User < ApplicationRecord
   has_many :study_results, dependent: :destroy
   has_many :personal_cards, dependent: :destroy
 
+  has_many :favorites, dependent: :destroy
+
+  has_many :favorite_cards,
+           through: :favorites,
+           source: :card
+
   validates :email,
             presence: true,
             uniqueness: { case_sensitive: false }

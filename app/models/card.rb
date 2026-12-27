@@ -1,11 +1,11 @@
 class Card < ApplicationRecord
   belongs_to :topic
+
   has_many :study_results, dependent: :destroy
+  has_many :favorites, dependent: :destroy
 
   validates :question, :explanation, presence: true
-
-  validates :question,
-            uniqueness: { scope: :topic_id }
+  validates :question, uniqueness: { scope: :topic_id }
 
   validate :validate_options
   validate :validate_correct_options
@@ -40,16 +40,22 @@ class Card < ApplicationRecord
   def validate_options
     unless options.is_a?(Array) &&
            options.length >= 2 &&
-           options.all? { |option|
-             option.is_a?(String) && option.present?
-           }
-      errors.add(:options, "must contain at least two answers")
+           options.all? { |option| option.is_a?(String) && option.present? }
+
+      errors.add(
+        :options,
+        "must contain at least two answers"
+      )
     end
   end
 
   def validate_correct_options
     unless valid_selection?(correct_options)
-      errors.add(:correct_options, "contains invalid indexes")
+
+      errors.add(
+        :correct_options,
+        "contains invalid indexes"
+      )
     end
   end
 end

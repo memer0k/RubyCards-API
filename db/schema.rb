@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_27_162617) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_171148) do
   create_table "cards", force: :cascade do |t|
     t.integer "topic_id", null: false
     t.text "question", null: false
@@ -21,6 +21,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_162617) do
     t.json "correct_options", null: false
     t.index ["topic_id", "question"], name: "index_cards_on_topic_id_and_question", unique: true
     t.index ["topic_id"], name: "index_cards_on_topic_id"
+  end
+
+  create_table "favorites", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "card_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["card_id"], name: "index_favorites_on_card_id"
+    t.index ["user_id", "card_id"], name: "index_favorites_on_user_id_and_card_id", unique: true
+    t.index ["user_id"], name: "index_favorites_on_user_id"
   end
 
   create_table "personal_cards", force: :cascade do |t|
@@ -63,6 +73,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_27_162617) do
   end
 
   add_foreign_key "cards", "topics"
+  add_foreign_key "favorites", "cards"
+  add_foreign_key "favorites", "users"
   add_foreign_key "personal_cards", "users"
   add_foreign_key "study_results", "cards"
   add_foreign_key "study_results", "users"
