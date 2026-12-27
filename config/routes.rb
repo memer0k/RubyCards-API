@@ -11,6 +11,16 @@ Rails.application.routes.draw do
     post :submit_answer, on: :member
   end
 
+  resources :personal_cards, only: [
+    :index,
+    :show,
+    :create,
+    :update,
+    :destroy
+  ] do
+    post :submit_answer, on: :member
+  end
+
   get "/progress", to: "progress#index"
 
   mount ActionCable.server => "/cable"
