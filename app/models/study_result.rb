@@ -10,6 +10,16 @@ class StudyResult < ApplicationRecord
 
   after_create_commit :broadcast_leaderboard, if: :correct?
 
+  def self.mistakes_for(user)
+    latest_results = where(user: user)
+      .group(:card_id)
+      .select("MAX(study_results.id)")
+
+    where(user: user)
+      .where(id: latest_results)
+      .where(correct: false)
+  end
+
   private
 
   def validate_selected_options

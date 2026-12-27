@@ -12,7 +12,11 @@ Rails.application.routes.draw do
   end
 
   resources :personal_cards, only: [
-    :index, :show, :create, :update, :destroy
+    :index,
+    :show,
+    :create,
+    :update,
+    :destroy
   ] do
     post :submit_answer, on: :member
   end
@@ -20,6 +24,8 @@ Rails.application.routes.draw do
   get "/favorites", to: "favorites#index"
   post "/favorites/:card_id", to: "favorites#create"
   delete "/favorites/:card_id", to: "favorites#destroy"
+
+  get "/mistakes", to: "mistakes#index"
 
   get "/progress", to: "progress#index"
 
