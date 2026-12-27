@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_200427) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_27_162617) do
   create_table "cards", force: :cascade do |t|
     t.integer "topic_id", null: false
     t.text "question", null: false
@@ -21,6 +21,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_200427) do
     t.json "correct_options", null: false
     t.index ["topic_id", "question"], name: "index_cards_on_topic_id_and_question", unique: true
     t.index ["topic_id"], name: "index_cards_on_topic_id"
+  end
+
+  create_table "personal_cards", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.text "question", null: false
+    t.json "options", null: false
+    t.json "correct_options", null: false
+    t.text "explanation", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_personal_cards_on_user_id"
   end
 
   create_table "study_results", force: :cascade do |t|
@@ -52,6 +63,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_200427) do
   end
 
   add_foreign_key "cards", "topics"
+  add_foreign_key "personal_cards", "users"
   add_foreign_key "study_results", "cards"
   add_foreign_key "study_results", "users"
 end

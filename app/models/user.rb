@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
 
   has_many :study_results, dependent: :destroy
+  has_many :personal_cards, dependent: :destroy
 
   validates :email,
             presence: true,
@@ -13,11 +14,15 @@ class User < ApplicationRecord
 
   def progress_for(topic)
     total_cards = topic.cards.count
+
     return 0 if total_cards.zero?
 
     learned_cards = study_results
       .joins(:card)
-      .where(correct: true, cards: { topic_id: topic.id })
+      .where(
+        correct: true,
+        cards: { topic_id: topic.id }
+      )
       .distinct
       .count(:card_id)
 
